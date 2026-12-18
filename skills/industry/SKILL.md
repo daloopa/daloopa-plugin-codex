@@ -3,7 +3,7 @@ name: industry
 description: Cross-company industry comparison across multiple tickers
 ---
 
-Perform an industry comparison across the companies named in the user's request. If no ticker or company is provided, ask for one before proceeding.
+Perform an industry comparison across the companies named in the user's request. If fewer than two tickers are provided, ask for the companies to compare before proceeding.
 
 **Before starting, read `../data-access.md` (tools, citations, peers, reuse), `../design-system.md` (formatting, charts, final checks), `../metrics-definitions.md` (metric definitions, pull windows, sector applicability, currency), `../valuation-conventions.md` (share count, enterprise value, multiples) and `../kpi-taxonomy.md` (operating KPIs).** This skill cites them and does not restate them.
 

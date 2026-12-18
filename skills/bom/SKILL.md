@@ -31,7 +31,7 @@ Run the standard company setup (`../data-access.md` Section 1.2). If `knowledge/
 
 ## 2. Product Selection
 
-Parse `the ticker(s) named in the user's request`: the first token is the ticker; what follows is the product, and optionally teardown data (a pasted table or a file path) or an image path for the exploded view.
+From the user's request, take the ticker, the product, and optionally teardown data (a pasted table or a file path) or an image path for the exploded view.
 
 - **Product given**: use it. If it names a line rather than a model ("iPhone"), pick the current flagship model with the best teardown coverage and state the choice.
 - **Product omitted**: choose the company's largest hardware product by revenue (Step 3), then the current-generation model within it with the best teardown coverage. State in the report and in your final message which product you picked and why.

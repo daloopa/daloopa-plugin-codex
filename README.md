@@ -137,6 +137,10 @@ Each zip contains a self-contained skill folder with `SKILL.md`, `agents/openai.
 
 Every Daloopa-sourced financial figure should include a citation link back to the original source.
 
+## Privacy
+
+The plugin sends requests to Daloopa's MCP servers under your Daloopa account. See the [Daloopa Privacy Policy](https://daloopa.com/privacy-policy) and the [privacy and data collection disclosure for MCP access](https://docs.daloopa.com/docs/daloopa-privacy-and-data-collection-disclosure-for-mcp-access).
+
 ## Related Repos
 
 - This repo is the Codex and ChatGPT skills distribution.
