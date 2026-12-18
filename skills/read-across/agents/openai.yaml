@@ -1,0 +1,6 @@
+interface:
+  display_name: "Read-Across"
+  short_description: "Read-across from a company's results to suppliers, customers and peers"
+  default_prompt: "Run a read-across from TSM's latest results."
+policy:
+  allow_implicit_invocation: true

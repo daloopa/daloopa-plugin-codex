@@ -1,0 +1,6 @@
+interface:
+  display_name: "Forensic"
+  short_description: "Forensic accounting review and red-flag screen"
+  default_prompt: "Run a forensic accounting review of TSLA."
+policy:
+  allow_implicit_invocation: true

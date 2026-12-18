@@ -1,0 +1,6 @@
+interface:
+  display_name: "LBO"
+  short_description: "Leveraged buyout analysis with sponsor returns and LBO floor valuation"
+  default_prompt: "Run an LBO analysis on HAS."
+policy:
+  allow_implicit_invocation: true

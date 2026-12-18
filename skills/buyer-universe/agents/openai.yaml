@@ -1,0 +1,6 @@
+interface:
+  display_name: "Buyer Universe"
+  short_description: "Potential acquirer screen with capacity to pay, strategic fit and likelihood tiers"
+  default_prompt: "Screen potential acquirers for ETSY."
+policy:
+  allow_implicit_invocation: true

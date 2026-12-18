@@ -1,119 +1,118 @@
 ---
 name: ib-deck
-description: Generate an institutional-grade investment banking pitch deck (HTML)
+description: Generate an institutional-grade investment banking pitch deck (self-contained HTML, print to PDF from a browser)
 ---
 
 Build an institutional-grade pitch deck for the company named in the user's request. If no ticker or company is provided, ask for one before proceeding.
 
-**Before starting, read `../design-system.md` for formatting conventions and `../data-access.md` for data access methods.** Also read the reference files in this skill's `references/` directory for slide templates and components.
+**Before starting, read `../data-access.md` (tools, citations, reuse, firm attribution), `../design-system.md` (palette, number formats, analytical voice, final checks), `../valuation-conventions.md` (every valuation definition and the sidecar format), `../metrics-definitions.md` (definitions, pull windows) and `../kpi-taxonomy.md`, then this skill's `references/slide-templates.md`, `references/financial-components.md` and `references/ib-advisory-patterns.md`.** The shared files define the analysis; the reference files define the slides.
 
-This skill generates a self-contained HTML presentation that can be opened in a browser and printed to PDF if needed.
+If the Daloopa MCP tools are unavailable, tell the user to run the setup skill and stop.
+
+The deliverable is a self-contained HTML deck, presented directly to the user as the final output. It uses the `<style>` block from `../report-template.html` and the rules in `../design-system.md`, plus the slide CSS in `references/slide-templates.md`. If the user needs a PDF, they open the HTML in a browser and print to PDF (page size 1280 × 720px, margins none, background graphics on).
+
+A deck assembles analyses that other skills own. It presents an analytical view. It is not a fairness opinion, and it is not legal or investment advice: if the user asks for either, say this skill produces analysis materials only.
 
 ## Phase 1 — Requirements
 
-Determine the deck category and scope:
+Settle these from the request, asking only for what cannot be inferred:
 
-**Category** (infer from context, or default to IB Advisory):
-- **IB Advisory** — M&A advisory, fairness opinions, board presentations. Navy/steel/gold palette. "CONFIDENTIAL" marking.
-- **Activist / L-S Equity** — Shareholder campaigns, investment memos as decks. Navy/blue/orange or navy/sky/green palette.
+- **Category.** *IB advisory* (strategic alternatives, M&A discussion materials, board presentation) or *activist / long-short* (campaign deck, investment memo). Default: IB advisory. Both use the design-system palette.
+- **Purpose and thesis**: what the deck argues, and for whom.
+- **Firm name.** Shown on the cover and in footers only if the user gave one (`../data-access.md` Section 4.5). Never invent a firm or bank name.
+- **Markings and disclaimer.** None by default. Add "Confidential", "Draft" or similar only if the user asks, in their wording. Add a disclaimer slide only if the user asks and supplies the text. Do not draft legal language.
+- **Slides**: the default 14 below, or the user's list.
 
-**Firm Attribution:**
-- Firm name defaults to "Daloopa". If the user specifies a firm name in their prompt, use that instead.
-- **NEVER hallucinate a firm name** (Goldman Sachs, Morgan Stanley, JPMorgan, etc.). See `../data-access.md` Section 4.5.
-- Include firm name on the cover slide and in all slide footers.
+## Phase 2 — Gather
 
-**Gather from the user or infer:**
-- Target company (ticker)
-- Purpose (M&A pitch, fairness opinion, investment memo, activist campaign)
-- Key thesis or strategic rationale
-- Specific slides needed (or use the default 14-slide deck)
+Run the standard company setup (`../data-access.md` Section 1.2) and the sector gate (`../valuation-conventions.md` Section 1). The gate decides which valuation slides the deck can have; say which methods were dropped.
 
-## Phase 2 — Data Gathering
+**Read sidecars first, if they exist** (`../data-access.md` Section 7, `../valuation-conventions.md` Section 12). If `knowledge/{TICKER}/` or `reports/{TICKER}_*.json` exist, list the sidecars and identify each by its `skill` field: football-field, dcf, comps, precedent-transactions, sotp, lbo, bull-bear, buyer-universe, capital-allocation and, for the activist category, activism. A reusable sidecar supplies its slide: take its figures and footnote the slide's source. If none exist, build the slides from the data pulled below. Before placing two methods on one slide, confirm their price date, share count and bridge agree; restate or leave out one that does not. The comps analysis owns the peer set: reuse it when present.
 
-Look up the company by ticker using `discover_companies`. Capture `company_id`, `latest_calendar_quarter`, and `latest_fiscal_quarter`. Use `latest_calendar_quarter` to anchor all period calculations (see `../data-access.md` Section 1.5).
-
-Use Daloopa MCP for all financial data. Target comprehensive coverage:
-- **5+ years of quarterly financials** — calculate 20+ quarters backward from `latest_calendar_quarter` (income statement, balance sheet, cash flow)
-- **Segment and geographic breakdowns**
-- **All company-specific operating KPIs**
-- **6-10 peers** — get trading multiples and fundamentals from Daloopa + market data (see `../data-access.md` Section 2)
-- **Guidance and consensus** (see `../data-access.md` Section 3)
-- **SEC filings** — risk factors, growth drivers, M&A commentary, strategic language
-
-Get market data for the target and all peers:
-- Current price, market cap, shares outstanding, beta, trading multiples
-- Historical price data for TSR comparison
-
-Market data resolution order (see `../data-access.md` Section 2):
-1. MCP market data tools (if available)
-2. Web search for current quotes, multiples, and historical data
-3. Sensible defaults (industry-average multiples if specific data unavailable)
+**Pull what the sidecars do not cover:**
+- Financial summary: five fiscal years as annual periods plus the last eight quarters. Run the year-to-date cash-flow check on the first cash-flow pull (`../metrics-definitions.md` Section 2).
+- Segment and geographic revenue; operating KPIs chosen with `../kpi-taxonomy.md`.
+- Prices: one batched call for the target and peers (latest close), and one range for the 52-week range and total-return comparison (`../valuation-conventions.md` Section 5).
+- Qualitative: read the latest earnings call transcript and the business and risk sections of the latest annual filing; then at most 8 phrase-level searches (`../data-access.md` Section 8.3).
+- Expert calls, optional (`../data-access.md` Sections 1.8 and 8.4): views are labelled as opinion, footnoted with their call link, and never used as figures.
 
 ## Phase 3 — Analysis
 
-Run the core analyses needed for the deck:
-- **Valuation**: DCF (WACC, 5Y FCF projections, terminal value, sensitivity), comps table, implied valuation range
-- **Scenario analysis**: Bull/base/bear with bottoms-up segment builds — be honest about which scenario is most likely
-- **Capital allocation**: Buybacks, dividends, shareholder yield, leverage — flag any value-destructive patterns
-- **Financial projections**: 3-5 year forward estimates — challenge assumptions, don't just extrapolate
+For anything a sidecar did not supply, compute the compact version per `../valuation-conventions.md`, doing the arithmetic yourself from the pulled data, and say on the slide that it is a compact version, naming the skill that produces the full one:
+- **DCF**: unlevered FCF, WACC, mid-year discounting, both terminal-value methods, bridge to equity, sensitivity grid.
+- **Trading comps**: the peer set, LTM multiples with NM rules, median and interquartile range, implied values.
+- **Scenarios**: bear, base and bull, each a 12-month value per share with its key assumptions and a probability; the probability-weighted value; which scenario the current price implies.
+- **Category-specific**: precedent transactions and an LBO value for M&A work (both control-basis); performance, margin and capital-return gaps for activist work.
 
-**DCF Methodology** (inline calculation):
-- Project 5 years of unlevered free cash flows (UFCF = NOPAT + D&A - CapEx - ΔWC)
-- Discount at WACC (beta-based or peer-median if unavailable)
-- Terminal value using perpetuity growth method (TGR 2-3%)
-- PV of FCFs + PV of TV = EV → subtract net debt → equity value → per-share price
+**Decide the conclusion before building slides**: one sentence a board member or PM would act on, the three cited numbers it rests on, what would change it, and the recommendation that follows. Each content slide's title then states that slide's takeaway, not its topic.
 
-**Critical assessment:** The deck should present an honest analytical view, not a promotional pitch. If the valuation looks stretched, say so. If growth is decelerating, show it clearly. If risks are material, give them proper weight. Institutional investors will dismiss analysis that reads as advocacy rather than research.
+Present an honest analytical view. If the valuation is stretched, growth is slowing or the risks are material, the deck says so with the same prominence as the positives.
 
-## Phase 4 — Build Presentation
+## Phase 4 — Build
 
-Generate a self-contained HTML file following the templates in `references/slide-templates.md`. Use components from `references/financial-components.md`.
+Write one HTML file using the base CSS and slide templates in `references/slide-templates.md` and the components in `references/financial-components.md`. Where supporting spreadsheet outputs are needed, generate the file directly using bundled spreadsheet tooling or Python (openpyxl) when available, saving outputs to `reports/` (e.g., `reports/{TICKER}_model.xlsx`) instead of triggering browser downloads.
 
-**Slide structure** (default 14-slide deck — adapt based on purpose):
+**Default deck (14 slides).** Adapt to the purpose; the numbers match the templates.
 
-1. **Cover** — Company name, deck title, date, "CONFIDENTIAL" (if IB Advisory)
-2. **Disclaimer** — Standard legal boilerplate
-3. **Table of Contents** — Numbered sections
-4. **Section Divider: Situation Overview**
-5. **Executive Summary** — Two-column: situation overview + key findings
-6. **Company Overview** — KPI callout row + business description + segment breakdown
-7. **Financial Summary** — Dense income statement + margins + per-share + growth rates
-8. **Section Divider: Valuation Analysis**
-9. **Peer Benchmarking** — Full comps table (6-10 peers, trading multiples, footnoted)
-10. **Valuation Analysis** — Football field chart + methodology summary
-11. **DCF Detail** — Projection table + sensitivity matrix + assumptions
-12. **Section Divider: Conclusion**
-13. **Scenario Analysis** — Bull/base/bear bars + metric comparison table
-14. **Appendix** — Raw data tables, dense formatting
+| # | Slide | Content |
+|---|---|---|
+| 1 | Cover | Company, deck title, date; firm name and marking only if given |
+| 2 | Contents | Numbered sections |
+| 3 | Executive Summary | The conclusion as the headline, its three supports, what would change it, key findings |
+| 4 | Divider | Situation Overview |
+| 5 | Company Overview | KPI callouts, description, segment table and mix bar |
+| 6 | Financial Summary | Dense table: five years and last four quarters, margins, growth |
+| 7 | Divider | Valuation |
+| 8 | Peer Benchmarking | Comps table with median and interquartile rows |
+| 9 | Valuation Summary | Football field and method table; control-basis methods labelled |
+| 10 | DCF Detail | Projections, bridge, sensitivity, assumptions |
+| 11 | Scenario Analysis | Scenario range and assumptions table |
+| 12 | Divider | Conclusion |
+| 13 | Conclusion and Recommendation | The recommendation, why, risks to the view, what to watch |
+| 14+ | Appendix | Supporting tables and the source list, on as many slides as needed |
 
-**Key rules:**
-- Every content slide must have minimum 2-3 data-rich elements (tables, charts, commentary)
-- No sparse slides — fill the space with analysis
-- All financial figures must include Daloopa citations
-- Follow `../design-system.md` for colors, typography, number formatting
-- Use CSS `@page` with landscape orientation, 16:9 aspect ratio (1280×720px per slide)
-- Each slide is a `<div class="slide">` with `page-break-after: always`
-- All data displayed in tables (no chart generation)
+**Rules:**
+- **Type.** Only the six sizes in `references/slide-templates.md` (32, 24, 18, 14, 12, 11px). Nothing smaller than 11px, and no ad-hoc sizes.
+- **Density with a budget.** A content slide carries two or three data elements. A table has at most 18 rows and 10 data columns. What does not fit goes to an appendix slide; text is never shrunk and a table is never left to run off the slide.
+- **Self-contained.** No external images, fonts, stylesheets or scripts. Charts are the CSS and inline-SVG components, with geometry (bar heights, offsets, axis positions) calculated by you from the values in the table on the same slide. Check that waterfall steps foot from the first bar to the last. Where a chart is not possible, use a formatted table.
+- **Citations** per `../data-access.md` Section 4: reported figures are links; computed values are marked "(calc.)"; each slide ends with a source line; web facts name publication and date.
+- **Labels.** Calendar-period labels on peer slides, fiscal labels on target-only slides. Every assumption and default is labelled as one.
+- **Footer** on every content slide, as specified in the templates.
+- Each slide is `<div class="slide">`, 1280 × 720px, with `@page` set to the same size.
 
-See `references/ib-advisory-patterns.md` for valuation methodology templates.
+## Phase 5 — Overflow Check and Delivery
 
-## Phase 5 — Output
+A slide clips anything beyond 720px without warning, so check before delivering.
 
-Save the complete HTML deck as a local file and summarize the output. Use the HTML Report Template structure from `../design-system.md` with slide-specific CSS from `references/slide-templates.md`.
+1. **Overflow check.** Add this as the last element of the body, so that any slide whose content is clipped is flagged when the file is opened in a browser:
+
+```html
+<script>
+document.querySelectorAll('.slide').forEach(function (s, i) {
+  if (s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1) {
+    s.setAttribute('data-overflow', String(i + 1));
+  }
+});
+</script>
+```
+
+   Review every slide against the budget in Phase 4: row and column counts, at most two components side by side, and text length. Move rows or a component to an appendix slide wherever a slide would exceed its budget. If a browser tool is available, load the HTML and search the resulting DOM for `data-overflow`, move content to the appendix and repeat until there are none. If no browser is available, apply the budget strictly and tell the user the overflow check was not run.
+2. **Deliver.** Present the complete HTML deck directly as the final deliverable. Tell the user to open it in a browser and print to PDF if they need a PDF.
+
+## Phase 6 — Final Checks
+
+Apply the Final Checks in `../design-system.md`, and for a deck in particular:
+- The executive summary headline and the recommendation slide take a position, and agree with each other.
+- The same figure is the same number on every slide: price and its date, market cap, EV, LTM revenue and EBITDA, each method's range.
+- Arithmetic ties: segments sum to the total, the bridge foots, football-field bars equal the method table, scenario values equal their builds, the sensitivity base cell equals the DCF value.
+- All valuation bars share one price date, share count and bridge; control-basis methods are labelled and not averaged with the others.
+- No placeholders or example values from the reference files; no invented firm name, marking or disclaimer text; no slide flagged for overflow.
+
+## Output
 
 Tell the user:
-- The deck is ready to view — open in any browser
-- To create a PDF: open in Chrome/Edge → Print → Save as PDF → set to Landscape orientation
-- 2-3 sentence summary of the deck's key findings
-- Implied valuation range
-- How many slides were generated
-
-## Citation Format
-
-Every financial figure must use Daloopa citation format: [$X.XX million](https://daloopa.com/src/{fundamental_id})
-
-All tables must follow the standard financial analysis format:
-- **Columns** = time periods (Q1 2024, Q2 2024, etc.)
-- **Rows** = financial metrics (Revenue, Net Income, etc.)
-
-Data sourced from Daloopa.
+- That the HTML deck is the deliverable, and that they can open it in a browser and print to PDF if they need a PDF
+- The conclusion in one sentence, then two or three sentences of support and the valuation range
+- How many slides, which reused an existing report, which analyses are compact versions, and which methods the sector gate dropped
+- Whether the overflow check ran
+- **Next steps** (`../data-access.md` Section 7): the skills that would replace compact slides with full analyses (`/football-field`, `/precedent-transactions`, `/lbo`, `/buyer-universe`), or `/profile` for peer or buyer pages

@@ -14,20 +14,20 @@ SKILLS = ROOT / "skills"
 DIST = ROOT / "dist" / "chatgpt-skills"
 
 
+def shared_files() -> list[Path]:
+    """Shared reference files that sit beside the skill folders."""
+    return sorted(p for p in SKILLS.iterdir() if p.is_file() and p.suffix in {".md", ".html"})
+
+
 def rewrite_packaged_skill(text: str) -> str:
-    replacements = {
-        "../data-access.md": "references/data-access.md",
-        "../design-system.md": "references/design-system.md",
-        "`data-access.md`": "`references/data-access.md`",
-        "`design-system.md`": "`references/design-system.md`",
-        "data-access.md Section": "references/data-access.md Section",
-        "design-system.md formatting": "references/design-system.md formatting",
-        "design-system.md HTML": "references/design-system.md HTML",
-        "design-system.md,": "references/design-system.md,",
-    }
-    for old, new in replacements.items():
-        text = text.replace(old, new)
-    return text
+    # Longest names first so one file name never rewrites part of another.
+    for name in sorted((p.name for p in shared_files()), key=len, reverse=True):
+        text = text.replace(f"../{name}", f"\0{name}")
+        text = text.replace(f"`{name}`", f"`\0{name}`")
+        if name in {"data-access.md", "design-system.md"}:
+            for suffix in (" Section", " formatting", " HTML", ","):
+                text = text.replace(f" {name}{suffix}", f" \0{name}{suffix}")
+    return text.replace("\0", "references/")
 
 
 def copy_skill(skill_dir: Path, dest_root: Path) -> Path:
@@ -38,8 +38,8 @@ def copy_skill(skill_dir: Path, dest_root: Path) -> Path:
 
     refs = dest / "references"
     refs.mkdir(exist_ok=True)
-    shutil.copy2(SKILLS / "data-access.md", refs / "data-access.md")
-    shutil.copy2(SKILLS / "design-system.md", refs / "design-system.md")
+    for shared in shared_files():
+        shutil.copy2(shared, refs / shared.name)
     return dest
 
 

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Port / Replicate Model"
+  short_description: "Replicate an existing Excel model or template for a new company"
+  default_prompt: "Replicate my attached model for HGV."
+policy:
+  allow_implicit_invocation: true

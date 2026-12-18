@@ -1,0 +1,6 @@
+interface:
+  display_name: "Activism"
+  short_description: "Activist vulnerability assessment and defense analysis"
+  default_prompt: "Assess DIS for activist vulnerability."
+policy:
+  allow_implicit_invocation: true

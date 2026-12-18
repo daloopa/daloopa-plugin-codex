@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sum of the Parts"
+  short_description: "Sum-of-the-parts valuation with segment multiples and conglomerate discount"
+  default_prompt: "Build a sum-of-the-parts valuation for GOOG."
+policy:
+  allow_implicit_invocation: true

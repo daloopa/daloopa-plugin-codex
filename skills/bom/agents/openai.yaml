@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bill of Materials"
+  short_description: "Interactive product bill-of-materials dashboard with unit costs and margin sensitivity"
+  default_prompt: "Build a bill of materials for the AAPL iPhone."
+policy:
+  allow_implicit_invocation: true
