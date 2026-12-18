@@ -1,0 +1,6 @@
+interface:
+  display_name: "Expert Synthesis"
+  short_description: "Expert call transcripts triangulated against management commentary and reported numbers"
+  default_prompt: "Synthesize expert calls on NVDA."
+policy:
+  allow_implicit_invocation: true

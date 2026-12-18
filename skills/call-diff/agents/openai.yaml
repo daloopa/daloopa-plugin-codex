@@ -1,0 +1,6 @@
+interface:
+  display_name: "Call Diff"
+  short_description: "Quarter-over-quarter diff of management language and tone, checked against the numbers"
+  default_prompt: "Diff AAPL's last two earnings calls."
+policy:
+  allow_implicit_invocation: true

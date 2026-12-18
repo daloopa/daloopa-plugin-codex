@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fix / Debug / Audit"
+  short_description: "Diagnose and fix an existing Excel model: balance breaks, audits, targeted edits"
+  default_prompt: "Audit my attached model and fix what is broken."
+policy:
+  allow_implicit_invocation: true

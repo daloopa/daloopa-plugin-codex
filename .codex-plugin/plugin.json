@@ -1,6 +1,6 @@
 {
   "name": "daloopa",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Financial analysis skills powered by Daloopa's institutional-grade data.",
   "author": {
     "name": "Daloopa",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Daloopa",
     "shortDescription": "Institutional-grade financial analysis workflows.",
-    "longDescription": "Use Daloopa MCP data to create cited company tearsheets, earnings reviews, valuation work, comp sheets, research notes, and banking-style analysis outputs.",
+    "longDescription": "Use Daloopa MCP data to create cited company tearsheets, earnings reviews, DCF, comps, LBO and merger models, credit and forensic reviews, comp sheets, research notes, and banking-style analysis outputs.",
     "developerName": "Daloopa",
     "category": "Finance",
     "capabilities": [
