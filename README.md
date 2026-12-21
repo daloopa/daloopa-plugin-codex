@@ -14,7 +14,7 @@ Financial analysis skills powered by [Daloopa](https://daloopa.com) institutiona
 
 - Codex or ChatGPT with skills enabled
 - A Daloopa account
-- For Codex: access to the Daloopa MCP servers configured in `.mcp.json`
+- For Codex: access to the Daloopa MCP server configured in `.mcp.json`
 - For ChatGPT: Daloopa MCP connector or equivalent Daloopa tool access enabled in the target workspace
 
 ## Codex Usage
@@ -139,7 +139,7 @@ Every Daloopa-sourced financial figure should include a citation link back to th
 
 ## Privacy
 
-The plugin sends requests to Daloopa's MCP servers under your Daloopa account. See the [Daloopa Privacy Policy](https://daloopa.com/privacy-policy) and the [privacy and data collection disclosure for MCP access](https://docs.daloopa.com/docs/daloopa-privacy-and-data-collection-disclosure-for-mcp-access).
+The plugin sends requests to Daloopa's MCP server under your Daloopa account. See the [Daloopa Privacy Policy](https://daloopa.com/privacy-policy) and the [privacy and data collection disclosure for MCP access](https://docs.daloopa.com/docs/daloopa-privacy-and-data-collection-disclosure-for-mcp-access).
 
 ## Related Repos
 

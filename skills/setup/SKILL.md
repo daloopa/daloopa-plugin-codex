@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Verify Daloopa MCP connection and show available skills
+description: "Verify the Daloopa MCP connection and show the available Daloopa analysis skills. Use when the user asks to set up, test or troubleshoot Daloopa, or asks what the Daloopa plugin can do. Don't use for running an analysis or answering a finance question; use the matching analysis skill instead."
 ---
 
 Walk the user through verifying their Daloopa setup for Codex or ChatGPT. Be conversational and helpful.
@@ -9,14 +9,13 @@ Walk the user through verifying their Daloopa setup for Codex or ChatGPT. Be con
 Confirm the user is working in Codex, ChatGPT, or another OpenAI environment that can use skills. Explain that this skill checks whether the Daloopa MCP tools are available.
 
 ## Step 2: Verify MCP Connection
-This plugin connects to two Daloopa MCP servers:
+This plugin connects to one Daloopa MCP server:
 - **daloopa** (`mcp.daloopa.com/server/mcp`) - Financial data (fundamentals, KPIs, filings, stock prices, expert call transcripts)
-- **daloopa-docs** (`docs.daloopa.com/mcp`) - Daloopa knowledgebase (API docs, how-tos, usage help)
 
 Run a quick test by calling `discover_companies` with a well-known ticker like "AAPL" to confirm the data MCP server is connected and responding. Show the user the result.
 
 If this fails:
-- Check that `.mcp.json` is present and configured for the Daloopa MCP servers.
+- Check that `.mcp.json` is present and configured for the Daloopa MCP server.
 - In Codex, reinstall or reload the plugin after changing MCP configuration.
 - In ChatGPT, verify that the Daloopa MCP connector or equivalent tool access is enabled.
 - If the server returns `401` or `Reauthentication required`, restart the Daloopa OAuth/login flow in the current environment.
