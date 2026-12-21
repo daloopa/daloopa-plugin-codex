@@ -1,0 +1,6 @@
+interface:
+  display_name: "Knowledge Base"
+  short_description: "Build or refresh a persistent markdown knowledge base for a company, industry or theme"
+  default_prompt: "Build a knowledge base for NVDA."
+policy:
+  allow_implicit_invocation: true

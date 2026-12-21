@@ -1,0 +1,6 @@
+interface:
+  display_name: "Screen"
+  short_description: "Idea-generation screen across a universe for long and short candidates"
+  default_prompt: "Screen AAPL, MSFT, GOOG and AMZN for long and short ideas."
+policy:
+  allow_implicit_invocation: true

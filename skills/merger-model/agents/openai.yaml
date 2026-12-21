@@ -1,0 +1,6 @@
+interface:
+  display_name: "Merger Model"
+  short_description: "Accretion/dilution merger model for two public companies"
+  default_prompt: "Build a merger model for CRM acquiring NOW."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Football Field"
+  short_description: "Valuation summary combining DCF, comps, precedents, SOTP, LBO and trading range"
+  default_prompt: "Build a football field valuation for AAPL."
+policy:
+  allow_implicit_invocation: true

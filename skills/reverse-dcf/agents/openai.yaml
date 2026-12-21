@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reverse DCF"
+  short_description: "The growth, margins and duration the current stock price implies"
+  default_prompt: "Run a reverse DCF on NVDA."
+policy:
+  allow_implicit_invocation: true

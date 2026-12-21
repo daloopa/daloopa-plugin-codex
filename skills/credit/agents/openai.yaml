@@ -1,0 +1,6 @@
+interface:
+  display_name: "Credit"
+  short_description: "Debt stack, maturity wall, leverage, coverage and refinancing risk"
+  default_prompt: "Run a credit analysis on T."
+policy:
+  allow_implicit_invocation: true

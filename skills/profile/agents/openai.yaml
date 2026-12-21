@@ -1,0 +1,6 @@
+interface:
+  display_name: "Profile"
+  short_description: "Pitch-book company profile pages, one landscape slide per company"
+  default_prompt: "Create company profile pages for AAPL and MSFT."
+policy:
+  allow_implicit_invocation: true
